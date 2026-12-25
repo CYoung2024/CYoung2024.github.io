@@ -23,6 +23,7 @@
 }
 
 :root {
+	color-scheme: light;
 	--bg: #ffffff;
 	--body: oklch(37.3% 0.034 259.733);   /* paragraph text  */
 	--ink: oklch(21% 0.034 264.665);      /* headings, links, bold, nav */
@@ -32,10 +33,12 @@
 	--code-bg: oklch(27.8% 0.033 256.848);
 	--code-fg: oklch(92.8% 0.006 264.531);
 	--target: oklch(92.4% 0.12 95.746);   /* :target heading highlight */
+	--hover: oklch(17.76% 0 0 / 0.08);    /* icon button hover */
 }
 
 @media (prefers-color-scheme: dark) {
-	:root {
+	:root:not([data-color-scheme="light"]) {
+		color-scheme: dark;
 		--bg: oklch(21% 0.006 285.885);   /* zinc-900 */
 		--body: oklch(87.2% 0.01 258.338);
 		--ink: #ffffff;
@@ -45,7 +48,22 @@
 		--code-bg: oklch(0% 0 0 / 0.5);
 		--code-fg: oklch(87.2% 0.01 258.338);
 		--target: oklch(28.6% 0.066 53.813);
+		--hover: oklch(97.31% 0 0 / 0.12);
 	}
+}
+
+:root[data-color-scheme="dark"] {
+	color-scheme: dark;
+	--bg: oklch(21% 0.006 285.885);   /* zinc-900 */
+	--body: oklch(87.2% 0.01 258.338);
+	--ink: #ffffff;
+	--muted: oklch(70.7% 0.022 261.325);
+	--rule: oklch(37.3% 0.034 259.733);
+	--bullet: oklch(44.6% 0.03 256.802);
+	--code-bg: oklch(0% 0 0 / 0.5);
+	--code-fg: oklch(87.2% 0.01 258.338);
+	--target: oklch(28.6% 0.066 53.813);
+	--hover: oklch(97.31% 0 0 / 0.12);
 }
 
 *,
@@ -88,11 +106,17 @@ body {
 nav {
 	display: flex;
 	flex-wrap: wrap;
-	align-items: baseline;
+	align-items: center;
 	justify-content: space-between;
-	gap: 0.5rem 1.5rem;
+	gap: 0.5rem 1.25rem;
 	padding: 1.5rem 0;
 	margin-bottom: 1.5rem;
+}
+
+.nav-right {
+	display: flex;
+	align-items: center;
+	gap: 1.25rem;
 }
 
 @media (min-width: 48rem) {
@@ -122,6 +146,46 @@ nav a {
 
 nav a.current {
 	font-weight: 700;
+}
+
+.theme-toggle {
+	display: grid;
+	place-items: center;
+	flex: none;
+	width: 2.25rem;
+	height: 2.25rem;
+	padding: 0;
+	border: 0;
+	border-radius: 0.25rem;
+	background: transparent;
+	color: var(--muted);
+	cursor: pointer;
+}
+
+@media (hover: hover) {
+	.theme-toggle:hover {
+		background: var(--hover);
+		color: var(--ink);
+	}
+}
+
+.theme-toggle:focus-visible {
+	outline: 2px solid var(--muted);
+	outline-offset: -2px;
+}
+
+.theme-toggle svg {
+	display: none;
+	width: 1.25rem;
+	height: 1.25rem;
+	fill: currentColor;
+}
+
+:root:not([data-theme-mode]) .theme-toggle [data-theme-icon="system"],
+:root[data-theme-mode="system"] .theme-toggle [data-theme-icon="system"],
+:root[data-theme-mode="light"] .theme-toggle [data-theme-icon="light"],
+:root[data-theme-mode="dark"] .theme-toggle [data-theme-icon="dark"] {
+	display: block;
 }
 
 nav a:hover,
